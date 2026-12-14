@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FieldEase | Booking Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">F</div>
+                <h2>FieldEase</h2>
+            </div>
+
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav>
+                <a href="#" class="nav-item active" id="dashboardNav">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#" class="nav-item" id="bookingsNav">
+                    <span>▤</span> Bookings
+                </a>
+
+                <a href="#" class="nav-item" id="createNav">
+                    <span>＋</span> New Booking
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile-avatar">FE</div>
+                <div>
+                    <strong>Workspace Admin</strong>
+                    <small>Practice Account</small>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">Workspace / Bookings</p>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+
+                <button class="primary-btn" id="newBookingBtn">
+                    + Create Booking
+                </button>
+            </header>
+
+
+            <!-- DASHBOARD SCREEN -->
+
+            <section id="dashboardScreen" class="screen">
+
+                <div class="welcome-section">
+                    <div>
+                        <h2>Welcome back!</h2>
+                        <p>Here's an overview of your service bookings.</p>
+                    </div>
+                    <span class="live-badge">● Practice Environment</span>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Bookings</p>
+                        <h2 id="totalBookings">0</h2>
+                        <span>All recorded bookings</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Pending</p>
+                        <h2 id="pendingBookings">0</h2>
+                        <span>Awaiting service</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Open</p>
+                        <h2 id="openBookings">0</h2>
+                        <span>Available status</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Closed</p>
+                        <h2 id="closedBookings">0</h2>
+                        <span>Completed records</span>
+                    </div>
+
+                </div>
+
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Bookings</h2>
+                        <p>Latest records from your workspace.</p>
+                    </div>
+
+                    <button class="text-btn" id="viewAllBtn">
+                        View all →
+                    </button>
+                </div>
+
+                <div id="recentBookings" class="booking-list"></div>
+
+            </section>
+
+
+            <!-- BOOKING LIST SCREEN -->
+
+            <section id="listScreen" class="screen hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>All Bookings</h2>
+                        <p>Manage and view all service bookings.</p>
+                    </div>
+                </div>
+
+
+                <div class="filter-bar">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search booking ID..."
+                    >
+
+                    <select id="serviceFilter">
+                        <option value="">All Services</option>
+                        <option value="Installation">Installation</option>
+                        <option value="Repair">Repair</option>
+                        <option value="Consultation">Consultation</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="open">Open</option>
+                        <option value="closed">Closed</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>BOOKING ID</th>
+                                <th>SERVICE</th>
+                                <th>TIME SLOT</th>
+                                <th>TECHNICIAN</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bookingTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="bookingCount" class="booking-count"></p>
+
+            </section>
+
+
+            <!-- BOOKING DETAILS SCREEN -->
+
+            <section id="detailScreen" class="screen hidden">
+
+                <button class="back-btn" id="backToList">
+                    ← Back to Bookings
+                </button>
+
+                <div class="detail-card">
+
+                    <div class="detail-header">
+                        <div>
+                            <p>BOOKING DETAILS</p>
+                            <h2 id="detailBookingId">-</h2>
+                        </div>
+
+                        <span id="detailStatus" class="status-badge"></span>
+                    </div>
+
+                    <div class="detail-grid">
+
+                        <div>
+                            <small>Service Type</small>
+                            <h3 id="detailService">-</h3>
+                        </div>
+
+                        <div>
+                            <small>Time Slot</small>
+                            <h3 id="detailSlot">-</h3>
+                        </div>
+
+                        <div>
+                            <small>Assigned Technician</small>
+                            <h3 id="detailTechnician">-</h3>
+                        </div>
+
+                        <div>
+                            <small>Booking Status</small>
+                            <h3 id="detailStatusText">-</h3>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CREATE BOOKING SCREEN -->
+
+            <section id="createScreen" class="screen hidden">
+
+                <div class="form-card">
+
+                    <h2>Create New Booking</h2>
+
+                    <p>Enter the details to create a synthetic practice booking.</p>
+
+                    <form id="bookingForm">
+
+                        <label for="service">Service Type</label>
+
+                        <select id="service" required>
+                            <option value="">Select service</option>
+                            <option value="Installation">Installation</option>
+                            <option value="Repair">Repair</option>
+                            <option value="Consultation">Consultation</option>
+                        </select>
+
+
+                        <label for="slot">Time Slot</label>
+
+                        <select id="slot" required>
+                            <option value="">Select time slot</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:30">10:30</option>
+                            <option value="14:00">14:00</option>
+                        </select>
+
+
+                        <label for="technician">Technician</label>
+
+                        <select id="technician" required>
+                            <option value="">Select technician</option>
+                            <option value="Tech-A">Tech-A</option>
+                            <option value="Tech-B">Tech-B</option>
+                            <option value="Tech-C">Tech-C</option>
+                        </select>
+
+
+                        <div class="form-actions">
+
+                            <button type="button" class="secondary-btn" id="cancelBooking">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="primary-btn">
+                                Confirm Booking
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONFIRMATION SCREEN -->
+
+            <section id="confirmationScreen" class="screen hidden">
+
+                <div class="confirmation-card">
+
+                    <div class="success-icon">✓</div>
+
+                    <h2>Booking Confirmed!</h2>
+
+                    <p>Your practice booking has been created successfully.</p>
+
+                    <div class="confirmation-details">
+
+                        <div>
+                            <span>Booking ID</span>
+                            <strong id="confirmBookingId">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Service</span>
+                            <strong id="confirmService">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Time Slot</span>
+                            <strong id="confirmSlot">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Technician</span>
+                            <strong id="confirmTechnician">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Status</span>
+                            <strong id="confirmStatus">-</strong>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-btn" id="returnDashboard">
+                        Return to Dashboard
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
